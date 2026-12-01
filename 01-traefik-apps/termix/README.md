@@ -7,6 +7,9 @@ con el set de plugins **standard** (tag sin sufijo).
 - Puerto interno: `8080` (sin publicar en el host; solo por la red `proxy`)
 - Datos: `./data` → `/app/data` (SQLite, claves de cifrado, plugins, subidas y grabaciones)
 - Usuario del contenedor: `PUID`/`PGID` 1000 (jose), `./data` debe pertenecerle
+- Consumo: ~540-710 MB de RAM en reposo (server node + workers de plugins) → va bajo
+  **Sablier**, grupo `termix`, sesión de 1h. El primer request muestra la pantalla de
+  espera y lo levanta; sin requests se apaga solo.
 
 ## Levantar
 

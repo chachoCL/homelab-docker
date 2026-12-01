@@ -6,9 +6,23 @@ http:
         - https
       tls:
         certResolver: cloudflare
+      middlewares:
+        - sablier-termix@file
       service: termix
   services:
     termix:
       loadBalancer:
         servers:
           - url: "http://termix:8080"
+  middlewares:
+    sablier-termix:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: termix
+          sessionDuration: 1h
+          dynamic:
+            displayName: Termix
+            showDetails: true
+            theme: ghost
+            refreshFrequency: 2s

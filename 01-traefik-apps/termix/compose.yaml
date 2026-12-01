@@ -16,6 +16,10 @@ services:
       - ./data:/app/data
     networks:
       - proxy
+    labels:
+      # Apagado bajo demanda con Sablier (grupo termix: sesión de 1h).
+      sablier.enable: "true"
+      sablier.group: termix
     security_opt:
       - "no-new-privileges:true"
     cap_drop:
