@@ -1,14 +1,38 @@
+name: termix
+
 services:
   termix:
-    image: ghcr.io/lukegus/termix:latest
+    # Tag sin sufijo = set "standard" (SSH, file manager, docker, métricas,
+    # snippets, tunnels, remote desktop, workspaces, alerts, TOTP, SSO, etc.).
+    image: ghcr.io/termix-ssh/termix:latest
     container_name: termix
     restart: unless-stopped
-    networks:
-      - proxy
-    volumes:
-      - ./termix-data:/app/data
     environment:
       PORT: "8080"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      # Todo el estado de Termix (DB, claves, plugins, subidas, grabaciones).
+      - ./data:/app/data
+    networks:
+      - proxy
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
 
 networks:
   proxy:
