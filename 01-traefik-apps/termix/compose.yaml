@@ -4,7 +4,7 @@ services:
   termix:
     # Tag sin sufijo = set "standard" (SSH, file manager, docker, métricas,
     # snippets, tunnels, remote desktop, workspaces, alerts, TOTP, SSO, etc.).
-    image: ghcr.io/termix-ssh/termix:latest
+    image: ghcr.io/termix-ssh/termix:26.12.1
     container_name: termix
     restart: unless-stopped
     environment:
