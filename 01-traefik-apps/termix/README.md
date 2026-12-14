@@ -7,9 +7,10 @@ con el set de plugins **standard** (tag sin sufijo).
 - Puerto interno: `8080` (sin publicar en el host; solo por la red `proxy`)
 - Datos: `./data` → `/app/data` (SQLite, claves de cifrado, plugins, subidas y grabaciones)
 - Usuario del contenedor: `PUID`/`PGID` 1000 (jose), `./data` debe pertenecerle
-- Consumo: ~540-710 MB de RAM en reposo (server node + workers de plugins) → va bajo
-  **Sablier**, grupo `termix`, sesión de 1h. El primer request muestra la pantalla de
-  espera y lo levanta; sin requests se apaga solo.
+- Consumo: ~540-710 MB de RAM en reposo (server node + workers de plugins).
+- **Siempre encendido**: desde el 14-dic-2026 ya no está bajo Sablier (se quitaron el
+  middleware `sablier-termix@file` del router y los labels `sablier.*` del servicio),
+  así que no se apaga por inactividad y no muestra pantalla de espera.
 
 ## Levantar
 
