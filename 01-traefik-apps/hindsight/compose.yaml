@@ -1,0 +1,123 @@
+name: hindsight
+
+services:
+  hindsight-db:
+    image: pgvector/pgvector:pg18
+    container_name: hindsight-db
+    restart: always
+    environment:
+      POSTGRES_USER: hindsight_user
+      POSTGRES_PASSWORD: ${HINDSIGHT_DB_PASSWORD}
+      POSTGRES_DB: hindsight_db
+    volumes:
+      - ./pgdata:/var/lib/postgresql/18/docker
+    networks:
+      - hindsight-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hindsight_user -d hindsight_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight:1.2.1-slim
+    container_name: hindsight
+    restart: unless-stopped
+    stop_grace_period: 75s      # el worker necesita hasta 60s para devolver tareas
+    shm_size: 1gb               # requerido por Postgres y el worker
+    depends_on:
+      hindsight-db:
+        condition: service_healthy
+    environment:
+      # --- Base de datos ---
+      HINDSIGHT_API_DATABASE_URL: postgresql://hindsight_user:${HINDSIGHT_DB_PASSWORD}@hindsight-db:5432/hindsight_db
+
+      # --- LLM (endpoint propio) ---
+      HINDSIGHT_API_LLM_PROVIDER: openai
+      HINDSIGHT_API_LLM_BASE_URL: https://llm.joseluna.dev/v1
+      HINDSIGHT_API_LLM_API_KEY: ${LLM_API_KEY}
+      HINDSIGHT_API_LLM_MODEL: opencode_go/deepseek-v4.1-flash
+
+      # --- Embeddings via API (imagen slim, sin PyTorch) ---
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: https://llm.joseluna.dev/v1
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ${LLM_API_KEY}
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: gemini/gemini-embedding-2
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: "1536"
+      # --- Idioma: fechas relativas en espanol e ingles (ayer, la semana pasada...) ---
+      HINDSIGHT_API_QUERY_ANALYZER_LANGUAGES: "es,en"
+      # --- Reranker: Voyage via LiteLLM (multilingue, barato) ---
+      HINDSIGHT_API_RERANKER_PROVIDER: rrf  # litellm (Voyage) cuando el pago quede activo
+      HINDSIGHT_API_RERANKER_LITELLM_API_BASE: https://llm.joseluna.dev
+      HINDSIGHT_API_RERANKER_LITELLM_API_KEY: ${LLM_API_KEY}
+      HINDSIGHT_API_RERANKER_LITELLM_MODEL: voyage/rerank-3-lite
+
+      # --- Identidad estable del worker ---
+      HINDSIGHT_API_WORKER_ID: hindsight-debian
+
+      # --- Autenticacion (obligatoria al exponer en LAN) ---
+      HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
+      HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY}
+
+      # --- Control Plane ---
+      HINDSIGHT_CP_DATAPLANE_API_URL: http://localhost:8888
+      HINDSIGHT_CP_DATAPLANE_API_KEY: ${HINDSIGHT_API_KEY}
+      HINDSIGHT_CP_ACCESS_KEY: ${HINDSIGHT_CP_ACCESS_KEY}
+    ports:
+      - "10.0.0.6:8888:8888"    # API
+      - "10.0.0.6:9999:9999"    # Control Plane (UI)
+    volumes:
+      - hindsight-data:/home/hindsight/.pg0
+      - hindsight-hf-cache:/home/hindsight/.cache/huggingface
+    networks:
+      - hindsight-net
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+
+      # API
+      - "traefik.http.routers.hindsight.entrypoints=https"
+      - "traefik.http.routers.hindsight.rule=Host(`hindsight.joseluna.dev`)"
+      - "traefik.http.routers.hindsight.tls=true"
+      - "traefik.http.routers.hindsight.tls.certresolver=cloudflare"
+      - "traefik.http.routers.hindsight.service=hindsight"
+      - "traefik.http.services.hindsight.loadbalancer.server.port=8888"
+      - "traefik.http.services.hindsight.loadbalancer.server.scheme=http"
+
+      # Control Plane (UI)
+      - "traefik.http.routers.hindsight-ui.entrypoints=https"
+      - "traefik.http.routers.hindsight-ui.rule=Host(`hindsight-ui.joseluna.dev`)"
+      - "traefik.http.routers.hindsight-ui.tls=true"
+      - "traefik.http.routers.hindsight-ui.tls.certresolver=cloudflare"
+      - "traefik.http.routers.hindsight-ui.service=hindsight-ui"
+      - "traefik.http.services.hindsight-ui.loadbalancer.server.port=9999"
+      - "traefik.http.services.hindsight-ui.loadbalancer.server.scheme=http"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8888/health',timeout=5).status==200 else 1)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  hindsight-net:
+    driver: bridge
+  proxy:
+    external: true
+
+volumes:
+  hindsight-data:
+  hindsight-hf-cache:
+

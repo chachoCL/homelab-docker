@@ -6,8 +6,8 @@ http:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-firefox@file
+#      middlewares:
+#        - sablier-firefox@file
       service: syncyomi
   services:
     syncyomi:

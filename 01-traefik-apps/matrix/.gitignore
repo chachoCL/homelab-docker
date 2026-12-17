@@ -1,0 +1,5 @@
+.env
+secrets/
+data/
+!element-config.json
+!hermes.env.example

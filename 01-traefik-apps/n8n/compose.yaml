@@ -1,6 +1,6 @@
 services:
   n8n:
-    image: n8nio/n8n:1.123.30
+    image: ghcr.io/n8n-io/n8n:2.47.7
     container_name: n8n
     restart: always
     networks:
@@ -23,21 +23,13 @@ services:
       - ./local-files:/files
 
   db:
-    image: postgres
+    image: public.ecr.aws/docker/library/postgres:18
     restart: always
     environment:
       POSTGRES_PASSWORD: ${N8N_DB_PASSWORD}
       POSTGRES_USER: n8nuser
       POSTGRES_DB: n8n-ia
     networks:
-      - n8n
-
-
-  adminer:
-    image: adminer
-    restart: always
-    networks:
-      - proxy
       - n8n
 
 volumes:

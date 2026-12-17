@@ -1,0 +1,14 @@
+http:
+  routers:
+    omniroute:
+      rule: "Host(`omniroute.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: omniroute
+  services:
+    omniroute:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.6:20128"

@@ -9,7 +9,7 @@ x-sablier: &sablier
 
 services:
   outline:
-    image: docker.getoutline.com/outlinewiki/outline@sha256:832051f039b446c87aa23929cf92c00980c66aaa2d744d118c48c016ec816ad8  # 1.10.1
+    image: docker.getoutline.com/outlinewiki/outline:latest  # 1.12.0
     container_name: outline
     restart: unless-stopped
     env_file: .env

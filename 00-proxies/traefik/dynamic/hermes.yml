@@ -1,0 +1,15 @@
+http:
+  routers:
+    hermes:
+      rule: "Host(`hermes.joseluna.dev`)"   # cambia dominio
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: hermes
+
+  services:
+    hermes:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.32:9120"

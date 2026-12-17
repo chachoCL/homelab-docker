@@ -6,48 +6,48 @@ http:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: qbittorrent
-    
+
     radarr-router:
       rule: "host(`radarr.local.joseluna.dev`)"
       entryPoints:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: radarr
-  
+
     sonarr-router:
       rule: "host(`sonarr.local.joseluna.dev`)"
       entryPoints:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: sonarr
-    
+
     flaresolverr-router:
       rule: "host(`flaresolverr.local.joseluna.dev`)"
       entryPoints:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
-      service: flaresolverr 
-    
+#      middlewares:
+#        - sablier-media@file
+      service: flaresolverr
+
     prowlarr-router:
       rule: "host(`prowlarr.local.joseluna.dev`)"
       entryPoints:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: prowlarr
 
     rdtclient-router:
@@ -56,18 +56,18 @@ http:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: rdtclient
-    
+
     jellyseerr-router:
       rule: "host(`jellyseerr.local.joseluna.dev`)"
       entryPoints:
         - https
       tls:
         certResolver: cloudflare
-      middlewares:
-        - sablier-media@file
+#      middlewares:
+#        - sablier-media@file
       service: jellyseerr 
 
 

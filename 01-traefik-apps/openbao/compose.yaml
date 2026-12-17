@@ -1,6 +1,6 @@
 services:
   openbao:
-    image: openbao/openbao:latest
+    image: openbao/openbao:2.7.2
     container_name: openbao
     restart: unless-stopped
 #    ports:
@@ -17,7 +17,7 @@ services:
 #      BAO_ADDR: http://127.0.0.1:8200
 
   openbao-bootstrap:
-    image: openbao/openbao:latest
+    image: openbao/openbao:2.7.2
     container_name: openbao-bootstrap
     restart: unless-stopped
     depends_on:

@@ -1,0 +1,15 @@
+http:
+  routers:
+    paperclip:
+      rule: "Host(`paperclip.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: paperclip
+
+  services:
+    paperclip:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.34:3101"

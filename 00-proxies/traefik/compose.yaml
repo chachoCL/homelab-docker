@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.6.5
+    image: traefik:v3.7.19
     container_name: traefik
     restart: unless-stopped
     security_opt:
@@ -57,7 +57,7 @@ services:
       - proxy
 
   sablier:
-    image: sablierapp/sablier:1.11.0
+    image: ghcr.io/sablierapp/sablier:1.21.0
     volumes:
       - '/var/run/docker.sock:/var/run/docker.sock'
       - './sablier/data:/data'

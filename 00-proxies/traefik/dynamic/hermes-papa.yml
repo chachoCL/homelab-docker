@@ -1,0 +1,14 @@
+http:
+  routers:
+    hermes-papa:
+      rule: "Host(`hermes-papa.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: hermes-papa
+  services:
+    hermes-papa:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.32:9130"

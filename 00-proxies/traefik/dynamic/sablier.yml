@@ -11,16 +11,16 @@ http:
             theme: ghost
             refreshFrequency: 5s
 
-    sablier-media:
-      plugin:
-        sablier:
-          sablierUrl: http://sablier:10000
-          group: media
-          sessionDuration: 10m
-          dynamic:
-            displayName: "media-apps"
-            theme: ghost
-            refreshFrequency: 5s
+#    sablier-media:
+#      plugin:
+#        sablier:
+#          sablierUrl: http://sablier:10000
+#          group: media
+#          sessionDuration: 10m
+#          dynamic:
+#            displayName: "media-apps"
+#            theme: ghost
+#            refreshFrequency: 5s
 
     sablier-ia:
       plugin:

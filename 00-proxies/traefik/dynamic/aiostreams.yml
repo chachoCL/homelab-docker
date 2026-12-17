@@ -1,0 +1,16 @@
+# AIOStreams (01-traefik-apps/aiostreams)
+http:
+  routers:
+    aiostreams:
+      rule: "Host(`aiostreams.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: aiostreams
+
+  services:
+    aiostreams:
+      loadBalancer:
+        servers:
+          - url: "http://aiostreams:3000"

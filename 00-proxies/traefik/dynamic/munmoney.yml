@@ -1,0 +1,14 @@
+http:
+  routers:
+    munmoney:
+      rule: "Host(`munmoney.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: munmoney
+  services:
+    munmoney:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.6:8787"

@@ -1,0 +1,31 @@
+# Portainer — router en archivo (no en labels) para que la ruta exista aunque el contenedor esté apagado
+http:
+  routers:
+    portainer:
+      rule: Host(`portainer.local.joseluna.dev`)
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      middlewares:
+        - portainer-sablier@file
+      service: portainer
+
+  services:
+    portainer:
+      loadBalancer:
+        servers:
+          - url: https://portainer:9443
+
+  middlewares:
+    portainer-sablier:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: portainer
+          sessionDuration: 30m
+          dynamic:
+            displayName: Portainer
+            showDetails: true
+            theme: ghost
+            refreshFrequency: 2s

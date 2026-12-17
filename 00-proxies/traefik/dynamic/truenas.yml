@@ -1,0 +1,14 @@
+http:
+  routers:
+    truenas:
+      rule: "Host(`truenas.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: truenas
+  services:
+    truenas:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.249/"

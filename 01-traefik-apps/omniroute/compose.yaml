@@ -1,0 +1,33 @@
+name: omniroute
+services:
+  omniroute:
+    image: diegosouzapw/omniroute:3.8.53
+    container_name: omniroute
+    restart: "no"
+    init: true
+    stop_grace_period: 40s
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "20128"
+      DATA_DIR: /app/data
+      OMNIROUTE_MEMORY_MB: "4096"
+      REQUIRE_API_KEY: "true"
+    ports:
+      - "10.0.0.6:20128:20128"
+    volumes:
+      - ./data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.mjs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

@@ -4,7 +4,7 @@
 
 services:
   excalidraw:
-    image: zimengxiong/excalidash-frontend@sha256:de12bee592b2db0bcdee1b7066283297696a3e9e3a309798f78ca6c9d6caff9c
+    image: zimengxiong/excalidash-frontend:latest
     container_name: excalidraw
     restart: unless-stopped
     depends_on:
@@ -21,9 +21,12 @@ services:
     networks:
       - private
       - proxy
+    labels:
+      sablier.enable: "true"
+      sablier.group: excalidash
 
   backend:
-    image: zimengxiong/excalidash-backend@sha256:f37cd418bcad543add138c16cdb5e6301c3065b77344125458ab462adde99f15
+    image: zimengxiong/excalidash-backend:latest
     container_name: excalidraw-backend
     restart: unless-stopped
     environment:
@@ -47,6 +50,9 @@ services:
       - 127.0.0.1:18430:8000
     networks:
       - private
+    labels:
+      sablier.enable: "true"
+      sablier.group: excalidash
 
 networks:
   private:

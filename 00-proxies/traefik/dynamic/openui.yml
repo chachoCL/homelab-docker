@@ -1,0 +1,16 @@
+# OpenUI self-hosted (thesysdev/openui template) — VM IA-lab 10.0.0.34
+http:
+  routers:
+    openui:
+      rule: "Host(`openui.local.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: openui
+
+  services:
+    openui:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.34:3000"

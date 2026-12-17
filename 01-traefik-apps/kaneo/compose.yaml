@@ -8,7 +8,7 @@ x-sablier: &sablier
 
 services:
   kaneo-web:
-    image: ghcr.io/usekaneo/web@sha256:576870dd3a31611009fb865470d1e30d297fd7b8f472cd5d2d084d0c966a7373  # 2.29.3
+    image: ghcr.io/usekaneo/web:2.49.0  # 2.49.0
     container_name: kaneo-web
     restart: unless-stopped
     depends_on:
@@ -24,7 +24,7 @@ services:
     labels: *sablier
 
   kaneo-api:
-    image: ghcr.io/usekaneo/api@sha256:7953654bd511dee7677ee7eef2d4741809a450c674a41a436277cfd73387121e  # 2.29.3
+    image: ghcr.io/usekaneo/api:2.49.0  # 2.49.0
     container_name: kaneo-api
     restart: unless-stopped
     depends_on:

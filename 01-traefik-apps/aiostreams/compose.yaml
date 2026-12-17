@@ -1,0 +1,32 @@
+# AIOStreams — https://aiostreams.joseluna.dev
+# Traefik: 00-proxies/traefik/dynamic/aiostreams.yml
+# Datos: /mnt/media/aiostreams/data
+
+services:
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:2026.12.07.1446-nightly
+    container_name: aiostreams
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ}
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    ports:
+      - 127.0.0.1:18430:3000
+    volumes:
+      - /mnt/media/aiostreams/data:/app/data
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      - private
+      - proxy
+
+networks:
+  private:
+  proxy:
+    external: true

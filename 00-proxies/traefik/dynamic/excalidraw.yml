@@ -7,6 +7,8 @@ http:
         - https
       tls:
         certResolver: cloudflare
+      middlewares:
+        - sablier-excalidash@file
       service: excalidraw
 
   services:
@@ -14,3 +16,16 @@ http:
       loadBalancer:
         servers:
           - url: http://excalidraw:80
+
+  middlewares:
+    sablier-excalidash:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: excalidash
+          sessionDuration: 30m
+          dynamic:
+            displayName: ExcaliDash
+            showDetails: true
+            theme: ghost
+            refreshFrequency: 2s

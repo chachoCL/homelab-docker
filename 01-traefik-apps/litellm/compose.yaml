@@ -4,7 +4,7 @@
 
 services:
   litellm:
-    image: docker.litellm.ai/berriai/litellm@sha256:60947db020b57e204823d3fbc8bb295c85be890d7c9adcc77fb4f5fc2fe410b2
+    image: ghcr.io/berriai/litellm:v1.113.5
     container_name: litellm
     restart: unless-stopped
     command: ["--config=/app/config.yaml"]

@@ -1,6 +1,6 @@
 services:
   couchdb:
-    image: couchdb:latest
+    image: public.ecr.aws/docker/library/couchdb:latest
     container_name: obsidian-livesync
     user: 0:0
     environment:

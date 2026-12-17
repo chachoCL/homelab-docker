@@ -8,7 +8,7 @@ x-sablier: &sablier
 
 services:
   nocodb:
-    image: nocodb/nocodb@sha256:fda75aeb8a450d9ab4abd273b501aa0c625fa92f93ad72b0e57839b3310afbe4
+    image: nocodb/nocodb:2026.10.1
     container_name: nocodb
     restart: unless-stopped
     depends_on:

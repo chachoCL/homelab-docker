@@ -1,6 +1,6 @@
 services:
   syncyomi:
-    image: ghcr.io/syncyomi/syncyomi:latest
+    image: ghcr.io/syncyomi/syncyomi:v1.7.4
     container_name: syncyomi
     restart: unless-stopped
     environment:

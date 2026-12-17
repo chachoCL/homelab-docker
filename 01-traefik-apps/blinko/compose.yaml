@@ -4,7 +4,7 @@
 
 services:
   blinko:
-    image: blinkospace/blinko@sha256:f7c1167f8c86db586599d849539a732929d89adb10977046e7b427813b2a84b4  # 1.8.7
+    image: blinkospace/blinko:1.8.9
     container_name: blinko
     restart: unless-stopped
     depends_on:

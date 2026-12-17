@@ -6,8 +6,8 @@ http:
         - https
       tls:
         certResolver: cloudflare
-#      middlewares:
-#        - sablier-ia@file
+      middlewares:
+        - sablier-openwebui@file
       service: openwebui
 
   services:
@@ -17,6 +17,18 @@ http:
           - url: "http://openwebui:8080"
 
   middlewares:
+    sablier-openwebui:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: openwebui
+          sessionDuration: 1h
+          dynamic:
+            displayName: Open WebUI
+            showDetails: true
+            theme: ghost
+            refreshFrequency: 2s
+
     openwebui-headers:
       headers:
         customRequestHeaders:

@@ -1,0 +1,14 @@
+http:
+  routers:
+    rakazo-router:
+      rule: "host(`rakazo.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: rakazo
+  services:
+    rakazo:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.34:5173"

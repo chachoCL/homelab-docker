@@ -1,0 +1,16 @@
+# OpenHands Agent Canvas — VM AI lab 10.0.0.34 (compose en ~/openhands)
+http:
+  routers:
+    openhands:
+      rule: "Host(`openhands.joseluna.dev`)"
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+      service: openhands
+
+  services:
+    openhands:
+      loadBalancer:
+        servers:
+          - url: "http://10.0.0.34:8000"

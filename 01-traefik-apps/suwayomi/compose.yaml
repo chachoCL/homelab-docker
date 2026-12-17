@@ -1,12 +1,12 @@
 services:
   suwayomi:
-    image: ghcr.io/suwayomi/suwayomi-server:v2.2.2166
+    image: ghcr.io/suwayomi/suwayomi-server:v2.4.2511-preview
     container_name: suwayomi
     user: 0:0
     environment:
       - TZ=America/Santiago
       - FLARESOLVERR_ENABLED=true
-      - FLARESOLVERR_URL=https://flaresolverr.local.joseluna.dev/
+      - FLARESOLVERR_URL=http://flaresolverr:8191/
     volumes:
       - ./data:/home/suwayomi/.local/share/Tachidesk
     restart: on-failure

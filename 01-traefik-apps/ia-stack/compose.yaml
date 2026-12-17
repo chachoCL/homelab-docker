@@ -1,67 +1,6 @@
 services:
-  litellm:
-    image: ghcr.io/berriai/litellm:main-v1.83.3.rc.1
-    container_name: litellm
-    restart: unless-stopped
-    dns:
-      - 10.0.0.4
-      - 10.0.0.16
-    environment:
-      DATABASE_URL: "postgresql://llmproxy:dbpassword9090@db:5432/litellm"
-      STORE_MODEL_IN_DB: "True"
-      TZ: "America/Santiago"
-    env_file:
-      - .env
-    depends_on:
-      - db
-    volumes:
-      - ./config.yaml:/app/config.yaml
-    command:
-      - "--config=/app/config.yaml"
-    healthcheck:
-      test: [ "CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness')\" || exit 1" ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-    networks:
-      - proxy
-      - litellm
-
-  db:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    container_name: litellm_db
-    environment:
-      POSTGRES_DB: litellm
-      POSTGRES_USER: llmproxy
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - ./postgres_data-litellm:/var/lib/postgresql/data
-    networks:
-      - litellm
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -d litellm -U llmproxy" ]
-      interval: 2s
-      timeout: 5s
-      retries: 10
-
-  prometheus:
-    image: prom/prometheus
-    volumes:
-      - ./prometheus_data:/prometheus
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-    container_name: litellm-prometheus
-    networks:
-      - litellm
-    command:
-      - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--storage.tsdb.path=/prometheus"
-      - "--storage.tsdb.retention.time=15d"
-    restart: unless-stopped
-
   openwebui:
-    image: ghcr.io/open-webui/open-webui:latest
+    image: ghcr.io/open-webui/open-webui:v0.11.4
     container_name: openwebui
     restart: unless-stopped
     volumes:
@@ -82,6 +21,9 @@ services:
     dns:
       - 10.0.0.4
       - 10.0.0.16
+    labels:
+      sablier.enable: "true"
+      sablier.group: openwebui
 
 networks:
   proxy:
