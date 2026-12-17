@@ -1,0 +1,70 @@
+http:
+  routers:
+    matrix:
+      rule: Host(`matrix.joseluna.dev`) && (PathPrefix(`/_matrix/client`) || PathPrefix(`/_matrix/media`)
+        || Path(`/health`) || PathPrefix(`/.well-known/matrix`))
+      entryPoints:
+      - https
+      tls:
+        certResolver: cloudflare
+      service: matrix
+      priority: 100
+    matrix-web:
+      rule: Host(`matrix.joseluna.dev`)
+      priority: 1
+      entryPoints:
+      - https
+      tls:
+        certResolver: cloudflare
+      service: matrix-element
+    matrix-blocked:
+      rule: Host(`matrix.joseluna.dev`) && (PathPrefix(`/_synapse`) || PathPrefix(`/_matrix/federation`)
+        || PathPrefix(`/_matrix/key`))
+      priority: 200
+      entryPoints:
+      - https
+      tls:
+        certResolver: cloudflare
+      service: matrix-element
+    matrix-auth:
+      entryPoints: &id001
+      - https
+      tls: &id002
+        certResolver: cloudflare
+      service: matrix-mas
+      rule: Host(`matrix.joseluna.dev`) && PathPrefix(`/auth/`)
+      priority: 300
+      middlewares:
+      - matrix-auth-strip
+    matrix-login:
+      entryPoints: *id001
+      tls: *id002
+      service: matrix-mas
+      rule: Host(`matrix.joseluna.dev`) && PathRegexp(`^/_matrix/client/[^/]+/(login|logout|refresh)(/.*)?$`)
+      priority: 300
+    matrix-rendezvous:
+      rule: Host(`matrix.joseluna.dev`) && PathPrefix(`/_synapse/client/`)
+      priority: 300
+      entryPoints:
+      - https
+      tls:
+        certResolver: cloudflare
+      service: matrix
+  services:
+    matrix:
+      loadBalancer:
+        servers:
+        - url: http://matrix-synapse:8008
+    matrix-element:
+      loadBalancer:
+        servers:
+        - url: http://matrix-element:80
+    matrix-mas:
+      loadBalancer:
+        servers:
+        - url: http://matrix-mas:8080
+  middlewares:
+    matrix-auth-strip:
+      stripPrefix:
+        prefixes:
+        - /auth

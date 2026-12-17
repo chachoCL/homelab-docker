@@ -80,30 +80,6 @@ services:
         aliases:
           - litellm-redis-1  # host usado en data/config.yaml (router_settings)
 
-  prometheus:
-    image: prom/prometheus@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
-    container_name: litellm-prometheus
-    restart: unless-stopped
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --storage.tsdb.path=/prometheus
-      - --storage.tsdb.retention.time=15d
-    volumes:
-      - /mnt/media/alpine-app-copies-20261026/litellm/data/prometheus.yml:/etc/prometheus/prometheus.yml
-      - /mnt/media/alpine-app-copies-20261026/litellm/data/prometheus_data:/prometheus
-    ports:
-      - 127.0.0.1:18402:9090
-    networks:
-      - private
-
-  adminer:
-    image: adminer@sha256:f742dcf1b6ca95733b54c4e020488ce78f3e774d73543a6ded9b4eaea8974f3d
-    container_name: litellm-adminer
-    restart: unless-stopped
-    ports:
-      - 127.0.0.1:18400:8080
-    networks:
-      - private
 
 networks:
   private:

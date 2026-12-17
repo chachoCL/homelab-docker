@@ -33,17 +33,6 @@ http:
             theme: ghost
             refreshFrequency: 5s
 
-    sablier-suwayomi:
-      plugin:
-        sablier:
-          sablierUrl: http://sablier:10000
-          group: suwayomi
-          sessionDuration: 10m
-          dynamic:
-            displayName: "suwayomi"
-            theme: ghost
-            refreshFrequency: 5s
-
     sablier-snapp:
       plugin:
         sablier:
